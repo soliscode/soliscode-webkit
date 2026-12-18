@@ -1,0 +1,16 @@
+---
+/** A single figure with a label. Use only real, sourced numbers. */
+interface Props {
+  value: string;
+  label: string;
+  detail?: string;
+  class?: string;
+}
+
+const { value, label, detail, class: className } = Astro.props;
+---
+<div class:list={['sc-stat', className]}>
+  <p class="sc-stat__value">{value}</p>
+  <p class="sc-stat__label">{label}</p>
+  {detail && <p class="sc-stat__detail">{detail}</p>}
+</div>

@@ -1,0 +1,66 @@
+---
+/**
+ * The shared page shell for every SolisCode site: document head, fonts,
+ * favicon, the SolisCode styles, and the script that applies the saved or
+ * system theme before the page paints (no flash of the wrong theme).
+ *
+ * Usage:
+ *   ---
+ *   import BaseLayout from '@soliscode/webkit/layouts/BaseLayout.astro';
+ *   ---
+ *   <BaseLayout title="Sunbeam" description="...">...</BaseLayout>
+ */
+import '../styles/tokens.css';
+import '../styles/components.css';
+import favicon from '../assets/soliscode-favicon-32-light.png';
+import appIcon from '../assets/soliscode-icon-512-light.png';
+
+interface Props {
+  title: string;
+  description?: string;
+  lang?: string;
+  /** Suffix added to the title; set to an empty string to turn it off. */
+  siteName?: string;
+}
+
+const { title, description, lang = 'en', siteName = 'SolisCode' } = Astro.props;
+const fullTitle = siteName && title !== siteName ? `${title} · ${siteName}` : title;
+---
+<!doctype html>
+<html lang={lang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" href={favicon.src} />
+    <link rel="apple-touch-icon" href={appIcon.src} />
+    <script is:inline>
+      (function () {
+        var theme = 'light';
+        try {
+          var saved = localStorage.getItem('soliscode-theme');
+          if (saved === 'light' || saved === 'dark') theme = saved;
+          else if (window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+        } catch (e) { /* storage unavailable */ }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="sc-skip-link" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  .sc-skip-link { position: absolute; left: var(--space-4); top: -100px; z-index: 100; padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); background: var(--color-action); color: var(--color-on-action); font-weight: 600; text-decoration: none; }
+  .sc-skip-link:focus { top: var(--space-4); outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>

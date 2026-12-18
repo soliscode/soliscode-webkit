@@ -1,0 +1,34 @@
+{
+  "name": "@soliscode/webkit",
+  "version": "1.0.0",
+  "description": "SolisCode design system for Astro sites: tokens, styles, components, layout and logo files.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/soliscode/soliscode-webkit.git"
+  },
+  "homepage": "https://soliscode.com",
+  "exports": {
+    "./layouts/*": "./layouts/*",
+    "./components/*": "./components/*",
+    "./styles/*": "./styles/*",
+    "./assets/*": "./assets/*",
+    "./tokens.json": "./tokens.json"
+  },
+  "files": [
+    "layouts",
+    "components",
+    "styles",
+    "assets",
+    "tokens.json"
+  ],
+  "peerDependencies": {
+    "astro": ">=5.0.0"
+  },
+  "keywords": [
+    "soliscode",
+    "design-system",
+    "astro"
+  ]
+}

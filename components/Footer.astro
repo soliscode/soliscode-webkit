@@ -1,0 +1,49 @@
+---
+/** Site footer: logo and tagline, up to three link columns, and a legal row. */
+import Logo from './Logo.astro';
+
+export interface FooterColumn {
+  title: string;
+  links: { label: string; href: string }[];
+}
+
+interface Props {
+  columns?: FooterColumn[];
+  tagline?: string;
+  legal?: string;
+  homeHref?: string;
+  class?: string;
+}
+
+const {
+  columns = [],
+  tagline,
+  legal = `© ${new Date().getFullYear()} SolisCode`,
+  homeHref = '/',
+  class: className,
+} = Astro.props;
+---
+<footer class:list={['sc-footer', className]}>
+  <div class="sc-container">
+    <div class="sc-footer__top">
+      <div class="sc-footer__brand">
+        <Logo href={homeHref} showName height={28} />
+        {tagline && <p class="sc-footer__tagline">{tagline}</p>}
+      </div>
+      <div class="sc-footer__cols">
+        {columns.map((column) => (
+          <div class="sc-footer__col">
+            <p class="sc-footer__heading">{column.title}</p>
+            <ul>
+              {column.links.map((link) => <li><a href={link.href} class="sc-footer__link">{link.label}</a></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="sc-footer__bottom">
+      <p>{legal}</p>
+      <slot name="bottom" />
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,180 @@
+/* SolisCode — generated from tokens.json */
+:root, [data-theme="light"] {
+  --brand-orange: #f5a623;
+  --brand-gold: #ffc247;
+  --brand-blue: #2f7bff;
+  --brand-deep-blue: #0f3d7a;
+  --brand-secondary-blue: #6aa6ff;
+  --color-bg: #f7f9fc;
+  --color-surface: #ffffff;
+  --color-highlight: #eaf2ff;
+  --color-border: #d9e2ec;
+  --color-border-strong: #74869d;
+  --color-text-primary: #10233e;
+  --color-text-secondary: #5f7188;
+  --color-heading-strong: #0f3d7a;
+  --color-link: #1d62d9;
+  --color-action: #1d62d9;
+  --color-action-hover: #1a55bd;
+  --color-on-action: #ffffff;
+  --color-focus-ring: #2f7bff;
+  --color-success-teal: #2cbfae;
+  --color-success: #22a06b;
+  --color-success-text: #1a7f55;
+  --color-purple: #a66cff;
+  --color-error: #e05252;
+  --color-error-text: #c4372f;
+  --color-warning: #f5a623;
+  --color-warning-text: #9a5b00;
+  --code-bg: #071a33;
+  --code-bg-hover: #12345f;
+  --code-border: #1d3c66;
+  --code-text: #f3f7fc;
+  --code-text-muted: #a9bdd6;
+  --shadow-sm: 0 1px 2px rgba(16,35,62,0.06), 0 1px 3px rgba(16,35,62,0.08);
+  --shadow-md: 0 4px 12px rgba(16,35,62,0.08), 0 2px 4px rgba(16,35,62,0.06);
+}
+[data-theme="dark"] {
+  --brand-orange: #f5a623;
+  --brand-gold: #ffc247;
+  --brand-blue: #2f7bff;
+  --brand-deep-blue: #0f3d7a;
+  --brand-secondary-blue: #6aa6ff;
+  --color-bg: #071a33;
+  --color-surface: #0d264a;
+  --color-highlight: #12345f;
+  --color-border: #1d3c66;
+  --color-border-strong: #5a7ba6;
+  --color-text-primary: #f3f7fc;
+  --color-text-secondary: #a9bdd6;
+  --color-heading-strong: #f3f7fc;
+  --color-link: #6aa6ff;
+  --color-action: #1d62d9;
+  --color-action-hover: #1a55bd;
+  --color-on-action: #ffffff;
+  --color-focus-ring: #6aa6ff;
+  --color-success-teal: #2cbfae;
+  --color-success: #22a06b;
+  --color-success-text: #3dcc8e;
+  --color-purple: #a66cff;
+  --color-error: #e05252;
+  --color-error-text: #f07272;
+  --color-warning: #f5a623;
+  --color-warning-text: #ffc247;
+  --code-bg: #04122a;
+  --code-bg-hover: #12345f;
+  --code-border: #1d3c66;
+  --code-text: #f3f7fc;
+  --code-text-muted: #a9bdd6;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.35);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+  --container-max: 1200px;
+  --container-prose: 720px;
+  --grid-columns: 12;
+  --font-display: "Manrope", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+}
+.hero {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 60px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.h1 {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 52px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.h2 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+.h4 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.body-lg {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 30px;
+  font-weight: 400;
+}
+.body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+}
+.body-strong {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 600;
+}
+.small {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+}
+.label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.nav {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.button {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+}
+.code-inline {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  line-height: inherit;
+  font-weight: 500;
+}

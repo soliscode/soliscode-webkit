@@ -1,0 +1,44 @@
+---
+/**
+ * Switches between the light and dark themes, sets data-theme on <html>
+ * and remembers the choice in localStorage under "soliscode-theme".
+ * BaseLayout applies the saved or system theme before the page paints.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+<button type="button" class:list={['sc-theme-toggle', className]} data-sc-theme-toggle aria-label="Switch to dark theme">
+  <span class="sc-theme-toggle__icon sc-theme-toggle__icon--to-dark"><Icon name="moon" size={18} /></span>
+  <span class="sc-theme-toggle__icon sc-theme-toggle__icon--to-light"><Icon name="sun" size={18} /></span>
+</button>
+
+<style is:global>
+  .sc-theme-toggle__icon { display: inline-flex; }
+  .sc-theme-toggle__icon--to-light { display: none; }
+  [data-theme="dark"] .sc-theme-toggle__icon--to-dark { display: none; }
+  [data-theme="dark"] .sc-theme-toggle__icon--to-light { display: inline-flex; }
+</style>
+
+<script>
+  const KEY = 'soliscode-theme';
+  function current(): 'light' | 'dark' {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+  function label(button: Element) {
+    button.setAttribute('aria-label', current() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  document.querySelectorAll('[data-sc-theme-toggle]').forEach((button) => {
+    label(button);
+    button.addEventListener('click', () => {
+      const next = current() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem(KEY, next); } catch { /* storage unavailable */ }
+      document.querySelectorAll('[data-sc-theme-toggle]').forEach(label);
+    });
+  });
+</script>

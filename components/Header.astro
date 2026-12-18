@@ -1,0 +1,73 @@
+---
+/**
+ * Sticky site header: logo, main navigation, an optional `actions` slot and
+ * the theme toggle. Below 768px the links fold behind a menu button.
+ * Mark the current page's link with `active: true`.
+ */
+import Logo from './Logo.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import Icon from './Icon.astro';
+
+export interface NavLink {
+  label: string;
+  href: string;
+  active?: boolean;
+}
+
+interface Props {
+  links?: NavLink[];
+  homeHref?: string;
+  showThemeToggle?: boolean;
+  class?: string;
+}
+
+const { links = [], homeHref = '/', showThemeToggle = true, class: className } = Astro.props;
+---
+<header class:list={['sc-header', className]} data-sc-header>
+  <div class="sc-container sc-header__bar">
+    <slot name="logo"><Logo href={homeHref} showName height={28} /></slot>
+    <nav class="sc-header__nav" aria-label="Main" data-sc-header-nav>
+      <ul class="sc-header__links">
+        {links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class:list={['sc-header__link', { 'is-active': link.active }]}
+              aria-current={link.active ? 'page' : undefined}
+            >{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="sc-header__actions">
+      <slot name="actions" />
+      {showThemeToggle && <ThemeToggle />}
+      {links.length > 0 && (
+        <button type="button" class="sc-header__menu" aria-expanded="false" aria-label="Open menu" data-sc-header-menu>
+          <span class="sc-header__menu-open"><Icon name="menu" /></span>
+          <span class="sc-header__menu-close"><Icon name="close" /></span>
+        </button>
+      )}
+    </div>
+  </div>
+</header>
+
+<style is:global>
+  .sc-header__menu-close { display: none; }
+  .sc-header__menu[aria-expanded="true"] .sc-header__menu-open { display: none; }
+  .sc-header__menu[aria-expanded="true"] .sc-header__menu-close { display: inline-flex; }
+</style>
+
+<script>
+  document.querySelectorAll('[data-sc-header]').forEach((header) => {
+    const button = header.querySelector('[data-sc-header-menu]');
+    const nav = header.querySelector('[data-sc-header-nav]');
+    if (!button || !nav) return;
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      nav.classList.toggle('is-open', open);
+    });
+  });
+</script>

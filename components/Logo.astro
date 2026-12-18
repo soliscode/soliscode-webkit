@@ -1,0 +1,48 @@
+---
+/**
+ * The supplied SolisCode artwork. Shows the light-background file in the light
+ * theme and the dark-background file in the dark theme. Never redraw or recolor it.
+ *
+ * `showName` adds the name in plain type beside the symbol. This is a stand-in
+ * until a horizontal logo exists; it deliberately does not copy the wordmark.
+ */
+import symbolLight from '../assets/soliscode-symbol-light.png';
+import symbolDark from '../assets/soliscode-symbol-dark.png';
+import stackedLight from '../assets/soliscode-logo-stacked-light.png';
+import stackedDark from '../assets/soliscode-logo-stacked-dark.png';
+
+interface Props {
+  variant?: 'symbol' | 'stacked';
+  height?: number;
+  showName?: boolean;
+  href?: string;
+  alt?: string;
+  class?: string;
+}
+
+const {
+  variant = 'symbol',
+  height = 32,
+  showName = false,
+  href,
+  alt = 'SolisCode',
+  class: className,
+} = Astro.props;
+
+const light = variant === 'stacked' ? stackedLight : symbolLight;
+const dark = variant === 'stacked' ? stackedDark : symbolDark;
+const width = Math.round((light.width / light.height) * height);
+const imgAlt = showName ? '' : alt;
+const Tag = href ? 'a' : 'span';
+---
+<Tag
+  href={href}
+  class:list={['sc-logo', className]}
+  aria-label={href && !showName ? `${alt} home` : undefined}
+>
+  <span class="sc-logo__mark">
+    <img class="sc-logo__img sc-logo__img--light" src={light.src} alt={imgAlt} width={width} height={height} />
+    <img class="sc-logo__img sc-logo__img--dark" src={dark.src} alt={imgAlt} width={width} height={height} />
+  </span>
+  {showName && <span class="sc-logo__name">SolisCode</span>}
+</Tag>
