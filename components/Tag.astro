@@ -1,0 +1,10 @@
+---
+/** Small non-interactive label. The word carries the meaning; color only supports it. */
+interface Props {
+  tone?: 'neutral' | 'brand' | 'success' | 'warning' | 'error' | 'code';
+  class?: string;
+}
+
+const { tone = 'neutral', class: className } = Astro.props;
+---
+<span class:list={['sc-tag', `sc-tag--${tone}`, className]}><slot /></span>

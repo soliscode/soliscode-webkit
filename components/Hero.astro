@@ -1,0 +1,28 @@
+---
+/**
+ * The opening section of a page: eyebrow, one headline, a lead paragraph,
+ * up to two actions (slot "actions") and an optional picture (slot "aside").
+ * One per page.
+ */
+interface Props {
+  title: string;
+  eyebrow?: string;
+  lead?: string;
+  id?: string;
+  class?: string;
+}
+
+const { title, eyebrow, lead, id = 'hero-title', class: className } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+<section class:list={['sc-hero', { 'sc-hero--split': hasAside }, className]} aria-labelledby={id}>
+  <div class="sc-container sc-hero__inner">
+    <div class="sc-hero__text">
+      {eyebrow && <p class="sc-eyebrow">{eyebrow}</p>}
+      <h1 id={id} class="sc-hero__title">{title}</h1>
+      {lead && <p class="sc-hero__lead">{lead}</p>}
+      {Astro.slots.has('actions') && <div class="sc-hero__actions"><slot name="actions" /></div>}
+    </div>
+    {hasAside && <div class="sc-hero__aside"><slot name="aside" /></div>}
+  </div>
+</section>

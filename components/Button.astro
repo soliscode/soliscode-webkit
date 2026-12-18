@@ -1,0 +1,43 @@
+---
+/**
+ * Button: primary (default) for the one main action in a view, secondary for
+ * alternatives, ghost for low emphasis. Pass `href` to render a link.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+interface Props {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  arrow?: boolean;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  arrow = false,
+  type = 'button',
+  disabled,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const classes = ['sc-btn', `sc-btn--${variant}`, `sc-btn--${size}`, className];
+---
+{href ? (
+  <a href={href} class:list={classes} {...rest as HTMLAttributes<'a'>}>
+    <slot />
+    {arrow && <span class="sc-btn__arrow"><Icon name="arrow" size={16} /></span>}
+  </a>
+) : (
+  <button type={type} disabled={disabled} class:list={classes} {...rest as HTMLAttributes<'button'>}>
+    <slot />
+    {arrow && <span class="sc-btn__arrow"><Icon name="arrow" size={16} /></span>}
+  </button>
+)}

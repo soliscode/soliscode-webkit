@@ -1,0 +1,21 @@
+---
+/** A highlighted note. Each tone has its own icon and title, so meaning never rests on color alone. */
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  tone?: 'info' | 'success' | 'warning' | 'error';
+  title?: string;
+  class?: string;
+}
+
+const { tone = 'info', title, class: className } = Astro.props;
+const icon: Record<string, IconName> = { info: 'info', success: 'check', warning: 'alert', error: 'error' };
+const defaultTitle: Record<string, string> = { info: 'Note', success: 'Success', warning: 'Warning', error: 'Error' };
+---
+<aside class:list={['sc-callout', `sc-callout--${tone}`, className]} role={tone === 'error' ? 'alert' : 'note'}>
+  <span class="sc-callout__icon"><Icon name={icon[tone]} /></span>
+  <div class="sc-callout__content">
+    <p class="sc-callout__title">{title ?? defaultTitle[tone]}</p>
+    {Astro.slots.has('default') && <div class="sc-callout__body"><slot /></div>}
+  </div>
+</aside>

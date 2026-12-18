@@ -1,0 +1,36 @@
+---
+/**
+ * A page section with an optional eyebrow, heading and intro above its content.
+ * `columns` lays the children out in a responsive grid; `tone="surface"` gives
+ * the section its own band.
+ */
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  intro?: string;
+  columns?: 2 | 3 | 4;
+  tone?: 'default' | 'surface';
+  align?: 'start' | 'center';
+  class?: string;
+}
+
+const { id, eyebrow, title, intro, columns, tone = 'default', align = 'start', class: className } = Astro.props;
+const titleId = id ? `${id}-title` : undefined;
+---
+<section
+  id={id}
+  class:list={['sc-section', { 'sc-section--surface': tone === 'surface' }, className]}
+  aria-labelledby={title ? titleId : undefined}
+>
+  <div class="sc-container">
+    {(title || eyebrow) && (
+      <div class:list={['sc-section__head', { 'is-center': align === 'center' }]}>
+        {eyebrow && <p class="sc-eyebrow">{eyebrow}</p>}
+        {title && <h2 class="sc-section__title" id={titleId}>{title}</h2>}
+        {intro && <p class="sc-section__intro">{intro}</p>}
+      </div>
+    )}
+    {columns ? <div class:list={['sc-grid', `sc-grid--${columns}`]}><slot /></div> : <slot />}
+  </div>
+</section>

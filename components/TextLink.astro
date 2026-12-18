@@ -1,0 +1,20 @@
+---
+/** Inline link inside running text. `external` opens a new tab and says so. */
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  external?: boolean;
+  class?: string;
+}
+
+const { href, external = false, class: className } = Astro.props;
+---
+<a
+  href={href}
+  class:list={['sc-link', className]}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+><slot />{external && (
+  <span class="sc-link__ext"><Icon name="external" size={14} /><span class="sc-visually-hidden"> (opens in a new tab)</span></span>
+)}</a>

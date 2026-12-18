@@ -1,0 +1,19 @@
+---
+/**
+ * A card for a capability, project or article. With `href` the whole card is
+ * one link. Slots: default (one or two sentences), "icon", "meta" (Tags).
+ */
+interface Props {
+  title: string;
+  href?: string;
+  class?: string;
+}
+
+const { title, href, class: className } = Astro.props;
+---
+<article class:list={['sc-card', { 'sc-card--interactive': href }, className]}>
+  {Astro.slots.has('icon') && <span class="sc-card__icon"><slot name="icon" /></span>}
+  <h3 class="sc-card__title">{href ? <a href={href} class="sc-card__link">{title}</a> : title}</h3>
+  <div class="sc-card__body"><slot /></div>
+  {Astro.slots.has('meta') && <div class="sc-card__meta"><slot name="meta" /></div>}
+</article>

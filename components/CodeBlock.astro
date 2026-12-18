@@ -1,0 +1,51 @@
+---
+/**
+ * A code sample in JetBrains Mono on a dark panel in both themes, with a
+ * file-name bar and a copy button. No syntax highlighting is built in.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  code: string;
+  language?: string;
+  filename?: string;
+  copyable?: boolean;
+  class?: string;
+}
+
+const { code, language, filename, copyable = true, class: className } = Astro.props;
+const showBar = Boolean(filename || language || copyable);
+---
+<figure class:list={['sc-code', className]} data-sc-code>
+  {showBar && (
+    <figcaption class="sc-code__bar">
+      <span class="sc-code__name">{filename ?? language ?? ''}</span>
+      {copyable && (
+        <button type="button" class="sc-code__copy" aria-label="Copy code" data-sc-code-copy>
+          <Icon name="copy" size={16} /><span data-sc-code-copy-label>Copy</span>
+        </button>
+      )}
+    </figcaption>
+  )}
+  <pre class="sc-code__pre" tabindex="0"><code class={language ? `language-${language}` : undefined}>{code}</code></pre>
+</figure>
+
+<script>
+  document.querySelectorAll('[data-sc-code]').forEach((block) => {
+    const button = block.querySelector('[data-sc-code-copy]');
+    const label = block.querySelector('[data-sc-code-copy-label]');
+    const code = block.querySelector('code');
+    if (!button || !label || !code) return;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        label.textContent = 'Copied';
+        button.setAttribute('aria-label', 'Copied');
+        setTimeout(() => {
+          label.textContent = 'Copy';
+          button.setAttribute('aria-label', 'Copy code');
+        }, 1600);
+      } catch { /* clipboard unavailable */ }
+    });
+  });
+</script>
